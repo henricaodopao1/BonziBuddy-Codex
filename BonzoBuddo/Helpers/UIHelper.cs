@@ -92,7 +92,9 @@ public static class UiHelper
         helper.Agent.Characters[helper.AgentName].Commands.Add("Recipe", "Recipe", null, true, true);
         helper.Agent.Characters[helper.AgentName].Commands.Add("Dictionary", "Dictionary", null, true, true);
         helper.Agent.Characters[helper.AgentName].Commands.Add("Random Word", "Random Word", null, true, true);
-        helper.Agent.Characters[helper.AgentName].Commands.Add("Information", "Information", null, true, true);
+        helper.Agent.Characters[helper.AgentName].Commands.Add("Ask Codex", "Ask Codex", null, true, true);
+        helper.Agent.Characters[helper.AgentName].Commands.Add("Watch Screen", "Watch Screen", null, true, true);
+        helper.Agent.Characters[helper.AgentName].Commands.Add("Review Project", "Review Project", null, true, true);
         helper.Agent.Characters[helper.AgentName].Commands.Add("Insult", "Insult", null, true, true);
         //helper.Agent.Characters[helper.AgentName].Commands.Add("Show Panel", "Show Control Panel", null, true, true);
         //helper.Agent.Characters[helper.AgentName].Commands.Add("Roll Dice", "Roll Dice", null, true, true);

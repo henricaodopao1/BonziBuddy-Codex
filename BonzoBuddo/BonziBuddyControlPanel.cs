@@ -22,6 +22,7 @@ public partial class BonziBuddyControlPanel : Form
     private readonly AxControl _agent;
     private readonly Bonzi _bonzi;
     private readonly Control[] _controls;
+    private CodexChatForm? _codexForm;
     private readonly Control[] _disposableControls;
     private readonly BonziHelper _helper;
     private bool _isConnected;
@@ -108,6 +109,9 @@ public partial class BonziBuddyControlPanel : Form
 
 
         _agent.CtlCommand += agent_CtlCommand;
+
+        if (_isConnected)
+            StartAutonomousCodexBuddy();
     }
 
 
@@ -164,6 +168,16 @@ public partial class BonziBuddyControlPanel : Form
                     break;
                 case "Recipe":
                     recipeButton_Click(sender, EventArgs.Empty);
+                    break;
+                case "Ask Codex":
+                case "Information":
+                    codexButton_Click(sender, EventArgs.Empty);
+                    break;
+                case "Watch Screen":
+                    watchScreenButton_Click(sender, EventArgs.Empty);
+                    break;
+                case "Review Project":
+                    reviewProjectButton_Click(sender, EventArgs.Empty);
                     break;
                 case "Roll Dice":
                     rollDice_Click(sender, EventArgs.Empty);
@@ -430,5 +444,66 @@ public partial class BonziBuddyControlPanel : Form
         _helper.Play("GestureRight");
         var recipe = new RecipeSearchForm(_helper, _bonzi);
         recipe.Show();
+    }
+
+    private void codexButton_Click(object sender, EventArgs e)
+    {
+        _helper.Stop();
+        _helper.Play("GestureRight");
+        _helper.Speak("My Codex command chamber is ready whenever you are.");
+
+        var codexForm = EnsureCodexForm();
+        codexForm.Show();
+
+        if (codexForm.WindowState == FormWindowState.Minimized)
+            codexForm.WindowState = FormWindowState.Normal;
+
+        codexForm.BringToFront();
+        codexForm.Focus();
+    }
+
+    private void watchScreenButton_Click(object sender, EventArgs e)
+    {
+        _helper.Stop();
+        _helper.Play("Think");
+        _helper.Speak(Phrases.Prompts(_bonzi.Data?.Name ?? "friend")["PreWatch"]);
+
+        var codexForm = EnsureCodexForm();
+        codexForm.Show();
+        codexForm.StartWatching();
+        codexForm.BringToFront();
+        codexForm.Focus();
+    }
+
+    private void reviewProjectButton_Click(object sender, EventArgs e)
+    {
+        _helper.Stop();
+        _helper.Play("Think");
+        _helper.Speak(Phrases.Prompts(_bonzi.Data?.Name ?? "friend")["PreReview"]);
+
+        var codexForm = EnsureCodexForm();
+        codexForm.Show();
+        codexForm.LaunchWorkspaceReview();
+        codexForm.BringToFront();
+        codexForm.Focus();
+    }
+
+    private CodexChatForm EnsureCodexForm()
+    {
+        if (_codexForm is null || _codexForm.IsDisposed)
+        {
+            _codexForm = new CodexChatForm(_helper, _bonzi);
+            _codexForm.FormClosed += (_, _) => _codexForm = null;
+        }
+
+        return _codexForm;
+    }
+
+    private void StartAutonomousCodexBuddy()
+    {
+        var codexForm = EnsureCodexForm();
+        codexForm.SetWatchIntervalSeconds(35);
+        codexForm.StartWatchingSilently();
+        _helper.Speak("I'm keeping one eye on your screen now. The other one is busy being fabulous.");
     }
 }

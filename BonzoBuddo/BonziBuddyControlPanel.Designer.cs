@@ -201,8 +201,9 @@
             this.virusButton.Name = "virusButton";
             this.virusButton.Size = new System.Drawing.Size(153, 63);
             this.virusButton.TabIndex = 107;
-            this.virusButton.Text = "Information";
+            this.virusButton.Text = "Ask Codex";
             this.virusButton.UseVisualStyleBackColor = true;
+            this.virusButton.Click += new System.EventHandler(this.codexButton_Click);
             // 
             // showHideButton
             // 

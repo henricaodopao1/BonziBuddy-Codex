@@ -164,7 +164,10 @@ public static class Phrases
             {"PreRandomWord", $"Not a problem {name}, let me know if you would also like for me to get a definition."},
             {"RandomWord", "Ok, let me just think of a word."},
             {"PostSong", $"I hope you enjoyed that, that was one of my favorite tunes {name}!"},
-            {"PreRecipe", $"{PreRecipe(name)}"}
+            {"PreRecipe", $"{PreRecipe(name)}"},
+            {"PreCodex", $"Give me a second {name}, I'm going to ask Codex for help."},
+            {"PreWatch", $"Hold still {name}, I'm opening my gigantic surveillance banana-brain."},
+            {"PreReview", $"Alright {name}, let me snoop through this workspace and judge it lovingly."}
         };
     }
 
